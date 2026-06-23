@@ -32,6 +32,7 @@ const controls = {
 
 const itemControls = {
   selectedItem: $("#selectedItem"),
+  itemScope: $("#itemScope"),
   order: $("#order"),
   grow: $("#grow"),
   shrink: $("#shrink"),
@@ -276,10 +277,10 @@ function syncSelectedItemControls() {
 }
 
 function applySelectedItemStyles() {
-  const el = getSelectedItem();
-  if (!el) return;
+  const targets = itemControls.itemScope.value === "all" ? $$(".item", container) : [getSelectedItem()].filter(Boolean);
+  if (!targets.length) return;
 
-  setItemStyles(el, {
+  const styles = {
     order: itemControls.order.value,
     grow: itemControls.grow.value,
     shrink: itemControls.shrink.value,
@@ -287,7 +288,9 @@ function applySelectedItemStyles() {
     alignSelf: itemControls.alignSelf.value,
     minWidth: itemControls.minWidth.value,
     maxWidth: itemControls.maxWidth.value,
-  });
+  };
+
+  targets.forEach((el) => setItemStyles(el, styles));
 
   activePreset = "";
   updateActivePreset();
@@ -325,6 +328,7 @@ function updateTeachingText() {
   const align = controls.alignItems.value;
   const selected = getSelectedItem();
   const selectedName = selected ? selected.textContent : "the selected item";
+  const appliesToAll = itemControls.itemScope.value === "all";
   const isColumn = direction.includes("column");
 
   lessonText.textContent = isColumn
@@ -338,7 +342,9 @@ function updateTeachingText() {
     wrap === "nowrap"
       ? "flex-wrap is nowrap, so extra items try to stay on one line."
       : `flex-wrap is ${wrap}, so align-content can control how multiple lines are spaced.`,
-    `${selectedName} has order ${selected?.dataset.order ?? 0}, grow ${selected?.dataset.grow ?? 0}, and basis ${selected?.dataset.basis ?? "auto"}.`,
+    appliesToAll
+      ? `Item controls are set to all items, so the next child-property change will affect every tile.`
+      : `${selectedName} has order ${selected?.dataset.order ?? 0}, grow ${selected?.dataset.grow ?? 0}, and basis ${selected?.dataset.basis ?? "auto"}.`,
   ];
 
   clueList.innerHTML = clues.map((clue) => `<div class="clue">${clue}</div>`).join("");
@@ -395,6 +401,8 @@ function updateCSSPreview() {
   const item = getSelectedItem();
   if (item) {
     const index = Number(itemControls.selectedItem.value) + 1;
+    const selector = itemControls.itemScope.value === "all" ? ".item" : `.item:nth-child(${index})`;
+    const comment = itemControls.itemScope.value === "all" ? "All children" : `Selected child: item ${index}`;
     const itemRules = [
       ["order", item.style.order],
       ["flex-grow", item.style.flexGrow],
@@ -406,7 +414,7 @@ function updateCSSPreview() {
     if (item.style.minWidth) itemRules.push(["min-width", item.style.minWidth]);
     if (item.style.maxWidth) itemRules.push(["max-width", item.style.maxWidth]);
 
-    lines.push("", `/* Selected child: item ${index} */`, `.item:nth-child(${index}) {`);
+    lines.push("", `/* ${comment} */`, `${selector} {`);
     lines.push(...itemRules.map(([property, value]) => `  ${property}: ${value};`));
     lines.push("}");
   }
@@ -449,6 +457,11 @@ function wireEvents() {
 
   itemControls.selectedItem.addEventListener("change", () => {
     selectItem(Number(itemControls.selectedItem.value));
+  });
+
+  itemControls.itemScope.addEventListener("change", () => {
+    updateTeachingText();
+    updateCSSPreview();
   });
 
   controls.shuffle.addEventListener("click", shuffleItems);
