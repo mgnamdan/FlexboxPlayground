@@ -2,179 +2,275 @@
 <html lang="en">
 <head>
   <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Flexbox Playground</title>
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
   <header class="site-header">
-    <h1>Flexbox Playground</h1>
-    <p>Tweak the controls to see Flexbox change in real-time.</p>
+    <div class="title-block">
+      <p class="eyebrow">JavaScript I - Basic Web Development</p>
+      <h1>Flexbox Playground</h1>
+      <p class="intro">
+        Change the controls, watch the layout react, then read the exact CSS that made it happen.
+      </p>
+    </div>
+
+    <div class="header-stats" aria-label="Current playground summary">
+      <div>
+        <span id="statDirection">row</span>
+        <small>direction</small>
+      </div>
+      <div>
+        <span id="statWrap">nowrap</span>
+        <small>wrap</small>
+      </div>
+      <div>
+        <span id="statItems">8</span>
+        <small>items</small>
+      </div>
+    </div>
   </header>
 
-  <main class="layout">
-    <!-- Controls -->
-    <section class="panel" aria-labelledby="container-controls-heading">
-      <h2 id="container-controls-heading">Container Controls</h2>
+  <main class="app-shell">
+    <aside class="control-deck" aria-label="Flexbox controls">
+      <section class="panel">
+        <div class="section-heading">
+          <span class="section-number">1</span>
+          <div>
+            <h2>Start With A Pattern</h2>
+            <p>Presets give students a fast way to compare common flexbox jobs.</p>
+          </div>
+        </div>
 
-      <div class="grid">
-        <label>
-          Flex Direction
-          <select id="flexDirection">
-            <option>row</option>
-            <option>row-reverse</option>
-            <option>column</option>
-            <option>column-reverse</option>
-          </select>
-        </label>
+        <div class="preset-grid" id="presetGrid">
+          <button type="button" class="preset-button" data-preset="starter">
+            <strong>Starter Row</strong>
+            <span>Default left-to-right flow</span>
+          </button>
+          <button type="button" class="preset-button" data-preset="center">
+            <strong>Center Stage</strong>
+            <span>Main and cross axis centered</span>
+          </button>
+          <button type="button" class="preset-button" data-preset="nav">
+            <strong>Navbar Split</strong>
+            <span>Space between navigation items</span>
+          </button>
+          <button type="button" class="preset-button" data-preset="gallery">
+            <strong>Wrapping Gallery</strong>
+            <span>Cards wrap into rows</span>
+          </button>
+          <button type="button" class="preset-button" data-preset="stack">
+            <strong>Column Stack</strong>
+            <span>Vertical flex direction</span>
+          </button>
+        </div>
+      </section>
 
-        <label>
-          Flex Wrap
-          <select id="flexWrap">
-            <option>nowrap</option>
-            <option>wrap</option>
-            <option>wrap-reverse</option>
-          </select>
-        </label>
+      <section class="panel">
+        <div class="section-heading">
+          <span class="section-number">2</span>
+          <div>
+            <h2>Container Controls</h2>
+            <p>These properties belong on the parent element.</p>
+          </div>
+        </div>
 
-        <label>
-          Justify Content
-          <select id="justifyContent">
-            <option>flex-start</option>
-            <option>flex-end</option>
-            <option>center</option>
-            <option>space-between</option>
-            <option>space-around</option>
-            <option>space-evenly</option>
-          </select>
-        </label>
+        <div class="control-grid">
+          <label>
+            <span>Flex Direction</span>
+            <select id="flexDirection">
+              <option>row</option>
+              <option>row-reverse</option>
+              <option>column</option>
+              <option>column-reverse</option>
+            </select>
+          </label>
 
-        <label>
-          Align Items
-          <select id="alignItems">
-            <option>stretch</option>
-            <option>flex-start</option>
-            <option>flex-end</option>
-            <option selected>center</option>
-            <option>baseline</option>
-          </select>
-        </label>
+          <label>
+            <span>Flex Wrap</span>
+            <select id="flexWrap">
+              <option>nowrap</option>
+              <option>wrap</option>
+              <option>wrap-reverse</option>
+            </select>
+          </label>
 
-        <label>
-          Align Content <small>(wrap only)</small>
-          <select id="alignContent">
-            <option>stretch</option>
-            <option>flex-start</option>
-            <option>flex-end</option>
-            <option>center</option>
-            <option>space-between</option>
-            <option>space-around</option>
-          </select>
-        </label>
+          <label>
+            <span>Justify Content</span>
+            <select id="justifyContent">
+              <option>flex-start</option>
+              <option>flex-end</option>
+              <option>center</option>
+              <option>space-between</option>
+              <option>space-around</option>
+              <option>space-evenly</option>
+            </select>
+          </label>
 
-        <label>
-          Gap (<span id="gapValue">12</span>px)
-          <input id="gap" type="range" min="0" max="48" value="12" />
-        </label>
+          <label>
+            <span>Align Items</span>
+            <select id="alignItems">
+              <option>stretch</option>
+              <option>flex-start</option>
+              <option>flex-end</option>
+              <option selected>center</option>
+              <option>baseline</option>
+            </select>
+          </label>
 
-        <label>
-          Container Padding (<span id="padValue">16</span>px)
-          <input id="containerPadding" type="range" min="0" max="48" value="16" />
-        </label>
+          <label>
+            <span>Align Content <small>wrap only</small></span>
+            <select id="alignContent">
+              <option>stretch</option>
+              <option>flex-start</option>
+              <option>flex-end</option>
+              <option>center</option>
+              <option>space-between</option>
+              <option>space-around</option>
+              <option>space-evenly</option>
+            </select>
+          </label>
 
-        <!-- UPDATED CONTROL -->
-        <label>
-          # Items (<span id="itemCountValue">8</span>)
-          <input id="itemCount" type="range" min="1" max="20" value="8" />
-        </label>
+          <label>
+            <span>Item Count <strong id="itemCountValue">8</strong></span>
+            <input id="itemCount" type="range" min="1" max="20" value="8" />
+          </label>
+
+          <label>
+            <span>Gap <strong id="gapValue">12px</strong></span>
+            <input id="gap" type="range" min="0" max="56" value="12" />
+          </label>
+
+          <label>
+            <span>Padding <strong id="padValue">16px</strong></span>
+            <input id="containerPadding" type="range" min="0" max="56" value="16" />
+          </label>
+        </div>
+
+        <div class="button-row">
+          <button id="shuffle" type="button">Shuffle Items</button>
+          <button id="reset" type="button" class="secondary-button">Reset Lab</button>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="section-heading">
+          <span class="section-number">3</span>
+          <div>
+            <h2>Selected Item</h2>
+            <p>These properties belong on one child item. Click a tile in the preview to select it.</p>
+          </div>
+        </div>
+
+        <div class="control-grid">
+          <label>
+            <span>Select Item</span>
+            <select id="selectedItem"></select>
+          </label>
+
+          <label>
+            <span>Order</span>
+            <input id="order" type="number" value="0" step="1" />
+          </label>
+
+          <label>
+            <span>Flex Grow</span>
+            <input id="grow" type="number" value="0" step="1" min="0" />
+          </label>
+
+          <label>
+            <span>Flex Shrink</span>
+            <input id="shrink" type="number" value="1" step="1" min="0" />
+          </label>
+
+          <label>
+            <span>Flex Basis</span>
+            <input id="basis" type="text" value="auto" placeholder="auto | 120px | 30%" />
+          </label>
+
+          <label>
+            <span>Align Self</span>
+            <select id="alignSelf">
+              <option>auto</option>
+              <option>stretch</option>
+              <option>flex-start</option>
+              <option>flex-end</option>
+              <option>center</option>
+              <option>baseline</option>
+            </select>
+          </label>
+
+          <label>
+            <span>Min Width</span>
+            <input id="minWidth" type="number" value="0" min="0" />
+          </label>
+
+          <label>
+            <span>Max Width</span>
+            <input id="maxWidth" type="number" value="0" min="0" />
+          </label>
+        </div>
+      </section>
+    </aside>
+
+    <section class="workspace" aria-labelledby="preview-heading">
+      <div class="browser-shell">
+        <div class="browser-bar" aria-hidden="true">
+          <span></span>
+          <span></span>
+          <span></span>
+          <div>https://classroom.local/flexbox-lab</div>
+        </div>
+
+        <div class="stage-header">
+          <div>
+            <p class="eyebrow">Live Preview</p>
+            <h2 id="preview-heading">Mock Browser</h2>
+          </div>
+          <div class="axis-key" aria-label="Axis legend">
+            <span><i class="main-dot"></i>Main axis</span>
+            <span><i class="cross-dot"></i>Cross axis</span>
+          </div>
+        </div>
+
+        <div class="stage-wrap">
+          <div id="axisOverlay" class="axis-overlay direction-row" aria-hidden="true">
+            <span class="main-axis-label">main axis</span>
+            <span class="cross-axis-label">cross axis</span>
+          </div>
+          <div id="flexContainer" class="flex-container" aria-live="polite" aria-label="Flex container preview">
+            <!-- Items inserted by JavaScript -->
+          </div>
+        </div>
       </div>
 
-      <div class="buttons">
-        <button id="shuffle">Shuffle Colors / Labels</button>
-        <button id="reset">Reset</button>
-      </div>
-    </section>
+      <div class="learning-grid">
+        <section class="insight-panel" aria-labelledby="insight-heading">
+          <p class="eyebrow">What To Notice</p>
+          <h2 id="insight-heading">Flexbox Clue Board</h2>
+          <p id="lessonText" class="lesson-text"></p>
+          <div class="clue-list" id="clueList"></div>
+        </section>
 
-    <!-- Item Controls -->
-    <section class="panel" aria-labelledby="item-controls-heading">
-      <h2 id="item-controls-heading">Selected Item Controls</h2>
-
-      <div class="grid">
-        <label>
-          Select Item
-          <select id="selectedItem"></select>
-        </label>
-
-        <label>
-          Order
-          <input id="order" type="number" value="0" step="1" />
-        </label>
-
-        <label>
-          Flex Grow
-          <input id="grow" type="number" value="0" step="1" min="0" />
-        </label>
-
-        <label>
-          Flex Shrink
-          <input id="shrink" type="number" value="1" step="1" min="0" />
-        </label>
-
-        <label>
-          Flex Basis (e.g. 120px, 30%, auto)
-          <input id="basis" type="text" value="auto" placeholder="auto | 120px | 30%" />
-        </label>
-
-        <label>
-          Align Self
-          <select id="alignSelf">
-            <option>auto</option>
-            <option>stretch</option>
-            <option>flex-start</option>
-            <option>flex-end</option>
-            <option selected>center</option>
-            <option>baseline</option>
-          </select>
-        </label>
-
-        <label>
-          Min Width (px)
-          <input id="minWidth" type="number" value="0" min="0" />
-        </label>
-
-        <label>
-          Max Width (px, 0 = none)
-          <input id="maxWidth" type="number" value="0" min="0" />
-        </label>
-      </div>
-    </section>
-
-    <!-- Preview / Demo -->
-    <section class="panel" aria-labelledby="preview-heading">
-      <h2 id="preview-heading">Preview</h2>
-
-      <div class="legend">
-        <span class="badge">Main axis</span> is controlled by <code>flex-direction</code>.
-        <span class="badge">Cross axis</span> is perpendicular to it.
+        <section class="challenge-panel" aria-labelledby="challenge-heading">
+          <p class="eyebrow">Try This</p>
+          <h2 id="challenge-heading">Mini Challenges</h2>
+          <div class="challenge-list" id="challengeList"></div>
+        </section>
       </div>
 
-      <div id="flexContainer" class="flex-container" aria-live="polite" aria-label="Flex container preview">
-        <!-- Items inserted by JS -->
-      </div>
-
-      <details class="codeview">
-        <summary>Show current container CSS</summary>
-        <pre id="cssPreview" class="code"></pre>
-      </details>
+      <section class="code-panel" aria-labelledby="code-heading">
+        <div>
+          <p class="eyebrow">CSS Output</p>
+          <h2 id="code-heading">Current Rules</h2>
+        </div>
+        <button id="copyCss" type="button" class="secondary-button">Copy CSS</button>
+        <pre id="cssPreview" class="code" tabindex="0"></pre>
+        <p id="copyStatus" class="copy-status" role="status" aria-live="polite"></p>
+      </section>
     </section>
   </main>
-
-  <footer class="site-footer">
-    <p>
-      Pro tip: use <code>gap</code> for spacing, prefer <code>flex</code> shorthands, and be mindful of
-      the current axis when aligning.
-    </p>
-  </footer>
 
   <script src="script.js"></script>
 </body>
